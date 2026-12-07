@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<h2>About This Application</h2>
+
+<p>
+    This Engineering Data Analytics Web Application uses Python,
+    Flask, and data visualization tools to analyze heart rate
+    measurements collected from wearable devices.
+</p>
+
+<h2>Research Title</h2>
+
+<p>
+    Statistical Analysis and Visualization of Heart Rate Recovery
+    Using Wearable Sensor Data Through a Python-Based Flask Application
+</p>
+
+<h2>Dataset Description</h2>
+
+<p>
+    This study uses the Wearable Device Dataset from Induced Stress
+    and Structured Exercise Sessions from PhysioNet. It contains
+    physiological measurements collected during stress, aerobic,
+    and anaerobic activities.
+</p>
+
+<h2>Research Objectives</h2>
+
+<ul>
+    <li>Analyze heart rate measurements across different activities.</li>
+    <li>Calculate descriptive statistics.</li>
+    <li>Examine correlations and identify potential outliers.</li>
+    <li>Compare heart rate measurements between activity groups.</li>
+    <li>Present findings through graphs and animated visualizations.</li>
+</ul>
+
+<h2>Methodology</h2>
+
+<p>
+    The dataset was processed using Python and Pandas. Descriptive
+    statistics, correlation analysis, IQR-based outlier detection,
+    and group comparisons were performed. Matplotlib was used to
+    create static graphs and animated visualizations, which are
+    displayed through the Flask dashboard.
+</p>
+
+<h2>Dataset Source</h2>
+
+<p>
+    <a href="https://physionet.org/content/wearable-device-dataset/1.0.1/"
+       target="_blank">
+       PhysioNet Wearable Device Dataset
+    </a>
+</p>
+
+{% endblock %}

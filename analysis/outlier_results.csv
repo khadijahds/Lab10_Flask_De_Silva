@@ -1,0 +1,4 @@
+activity,lower_bound,upper_bound,outlier_count
+AEROBIC,31.95,166.03,2489
+ANAEROBIC,26.07,164.23,432
+STRESS,48.4,108.52,3230

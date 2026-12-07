@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+{% if user.image_filename %}
+    <img
+        src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+        alt="Profile Picture"
+        width="150"
+    >
+{% else %}
+    <p>No profile picture uploaded yet.</p>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.display_name.label }}<br>
+        {{ form.display_name(size=32) }}
+    </p>
+
+    <p>
+        {{ form.image.label }}<br>
+        {{ form.image() }}
+    </p>
+
+    <p>{{ form.submit(class_="btn btn-primary") }}</p>
+</form>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Research Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+        h1, h2 {
+            color: #243b53;
+        }
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #dce6f1;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Heart Rate Research Dashboard</h1>
+    <p>Analysis of wearable sensor data across different activities.</p>
+
+    <section>
+        <h2>Descriptive Statistics</h2>
+        {{ statistics.to_html(index=True, border=0) | safe }}
+    </section>
+
+    <section>
+        <h2>Group Comparison</h2>
+        {{ comparison.to_html(index=True, border=0) | safe }}
+    </section>
+
+    <section>
+        <h2>Static Visualizations</h2>
+
+        <h3>Average Heart Rate by Activity</h3>
+        <img src="{{ url_for('analysis_files', filename='average_heart_rate.png') }}">
+
+        <h3>Heart Rate Over Time</h3>
+        <img src="{{ url_for('analysis_files', filename='heart_rate_over_time.png') }}">
+
+        <h3>Heart Rate Distribution</h3>
+        <img src="{{ url_for('analysis_files', filename='heart_rate_distribution.png') }}">
+    </section>
+
+    <section>
+        <h2>Animated Visualizations</h2>
+
+        <h3>Heart Rate Animation</h3>
+        <img src="{{ url_for('analysis_files', filename='heart_rate_animation.gif') }}">
+
+        <h3>Activity Comparison Animation</h3>
+        <img src="{{ url_for('analysis_files', filename='activity_comparison_animation.gif') }}">
+    </section>
+
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+
+</body>
+</html>
